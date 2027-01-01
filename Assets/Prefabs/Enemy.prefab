@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1610943355821223942}
   - component: {fileID: 7268736014473986612}
   - component: {fileID: 223116709428724946}
+  - component: {fileID: 4684588309831687253}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: 'Enemy '
@@ -181,3 +182,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChase
   moveSpeed: 2.5
+--- !u!114 &4684588309831687253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2013852838612840015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 953bfe09f48319d4b8d904db60d2f8fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  maxHp: 2
+  scoreValue: 1
