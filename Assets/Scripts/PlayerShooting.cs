@@ -11,6 +11,8 @@ public class PlayerShooting : MonoBehaviour
 
     private void Update()
     {
+        if (GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+
         Mouse mouse = Mouse.current;
         if (mouse == null || bulletPrefab == null || firePoint == null) return;
 
@@ -24,5 +26,9 @@ public class PlayerShooting : MonoBehaviour
     private void Shoot()
     {
         Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.PlayShootSfx();
+        }
     }
 }

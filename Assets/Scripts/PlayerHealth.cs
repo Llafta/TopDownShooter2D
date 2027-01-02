@@ -13,6 +13,14 @@ public class PlayerHealth : MonoBehaviour
         CurrentHp = maxHp;
     }
 
+    private void Start()
+    {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.UpdateHpUI(CurrentHp);
+        }
+    }
+
     private void OnCollisionStay2D(Collision2D collision)
     {
         if (!collision.gameObject.CompareTag("Enemy")) return;
@@ -26,6 +34,12 @@ public class PlayerHealth : MonoBehaviour
     {
         CurrentHp -= amount;
         if (CurrentHp < 0) CurrentHp = 0;
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.UpdateHpUI(CurrentHp);
+            if (CurrentHp > 0) GameManager.Instance.PlayPlayerHitSfx();
+        }
 
         Debug.Log("Player HP: " + CurrentHp);
 
